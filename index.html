@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="en-CA">
+<head>
+<meta charset="utf-8">
+<title>Vic's Shoe Repair</title>
+<meta name="claude:search" content="Website for Vic's Shoe Repair, a cobbler and skate shop on Yonge Street in Aurora, Ontario. Visitors read about shoe, boot, skate and bag repairs, check the weekly hours, call the shop or open directions. Linen, espresso and saddle brown page with drawn boots, skates and workshop tools. Also: cobbler landing page, local business site.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Shoe, boot, bag and skate repair at 15243 Yonge St, Aurora, Ontario. Walk in or call (905) 727-2341.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Source+Sans+3:wght@400;600;700&display=swap">
+<style>
+:root{
+  --linen:#FAF6F0; --espresso:#241A14; --saddle:#8B4A24; --brass:#B88A44;
+  --saddle-deep:#6E3818; --parchment:#EFE4D3; --honey:#D99F5C; --honey-dark:#B97B3C; --cream:#F6E9D2;
+  --soft:#5B4A3E;
+  --gutter:max(5vw,16px);
+  --serif:Fraunces,Georgia,"Times New Roman",serif;
+  --sans:"Source Sans 3","Segoe UI",Arial,sans-serif;
+}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:88px}
+body{margin:0;color-scheme:light;background:var(--linen);color:var(--espresso);font:17px/1.55 var(--sans);overflow-x:clip}
+h1,h2,h3,p,ul,ol,dl,dd,figure{margin:0;padding:0}
+ul,ol{list-style:none}
+h1,h2,h3{font-family:var(--serif);line-height:1.08;text-wrap:balance}
+h2{font-size:clamp(32px,4.4vw,48px);font-weight:600;letter-spacing:-.015em}
+h3{font-size:25px;font-weight:600}
+p{text-wrap:pretty}
+a{color:inherit;text-underline-offset:.2em}
+svg{display:block}
+:focus-visible{outline:3px solid var(--brass);outline-offset:3px;border-radius:4px}
+.band{padding:clamp(52px,7vw,96px) var(--gutter)}
+.wrap{max-width:1240px;margin-inline:auto}
+.phone{white-space:nowrap}
+.skip{position:absolute;left:-999px}
+.skip:focus{left:16px;top:12px;z-index:20;background:var(--linen);padding:10px 16px}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:10px 24px;border-radius:6px;
+  background:var(--saddle);color:var(--linen);font-weight:700;font-size:18px;text-decoration:none;transition:background-color .2s,transform .2s}
+.btn:hover{background:var(--saddle-deep);transform:translateY(-1px)}
+.link{display:inline-flex;align-items:center;min-height:44px;font-weight:700;color:var(--saddle);text-decoration-thickness:2px;text-decoration-color:var(--brass);transition:color .2s}
+.link:hover{color:var(--espresso)}
+
+/* Header */
+header{position:sticky;top:0;z-index:10;background:var(--linen);border-bottom:1px solid #DCCDB8;padding-inline:var(--gutter)}
+header .wrap{display:flex;align-items:center;gap:8px 32px;min-height:72px}
+.brand{display:flex;align-items:center;gap:10px;font:600 22px/1.05 var(--serif);text-decoration:none;margin-right:auto;min-height:44px}
+.brand svg{width:40px;height:40px;flex:none}
+nav{display:flex;gap:4px}
+nav a{display:flex;align-items:center;min-height:44px;padding-inline:12px;font-weight:600;text-decoration:none;border-radius:4px;transition:color .2s}
+nav a:hover{color:var(--saddle);text-decoration:underline;text-decoration-color:var(--brass);text-decoration-thickness:2px}
+header .btn{min-height:44px;padding:6px 16px;font-size:17px}
+
+/* Hero */
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);min-height:clamp(480px,calc(100vh - 180px),660px)}
+.hero .copy{align-self:center;padding:48px clamp(24px,4vw,64px) 48px max(var(--gutter),calc((100vw - 1240px)/2))}
+h1{font-size:clamp(42px,5.6vw,76px);font-weight:700;letter-spacing:-.025em;line-height:1}
+.hero p{font-size:20px;color:var(--soft);margin-top:22px;max-width:32ch}
+.acts{display:flex;flex-wrap:wrap;align-items:center;gap:12px 26px;margin-top:32px}
+.hero figure{background:var(--saddle);position:relative;overflow:hidden}
+.hero figure>svg,.hero figure>img{position:absolute;inset:0;width:100%;height:100%}
+.hero figure>img,.shelf img{object-fit:cover}
+.tag{font:600 17px var(--sans);fill:var(--cream)}
+
+/* Trust strip */
+.trust{background:var(--espresso);color:var(--linen);padding:26px var(--gutter)}
+.trust ul{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px 32px}
+.trust strong{display:block;font:600 23px/1.2 var(--serif)}
+.trust span{color:#D9C8B4;font-size:16px}
+
+/* Services: rows joined by a stitched seam */
+.svc{display:grid;grid-template-columns:200px minmax(0,1fr) minmax(0,1.35fr);gap:24px clamp(24px,4vw,56px);align-items:center;padding-block:34px;border-top:2px dashed var(--brass)}
+.svc:first-of-type{margin-top:40px}
+.svc:last-of-type{border-bottom:2px dashed var(--brass)}
+.svc>svg{width:100%;height:auto;border-radius:8px}
+.svc p{margin-top:10px;color:var(--soft);max-width:36ch}
+.svc ul{columns:2;column-gap:32px}
+.svc li{break-inside:avoid;padding-block:5px;line-height:1.35;font-weight:600}
+
+/* About */
+.about{background:var(--espresso);color:var(--linen)}
+.about .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px clamp(32px,6vw,88px);align-items:center}
+.about p{margin-top:18px;font-size:19px;color:#E6D9C8;max-width:46ch}
+.shelf{border-radius:8px;overflow:hidden}
+.shelf svg,.shelf img{width:100%;height:auto;display:block}
+.years{grid-column:1/-1;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px 32px;border-top:2px dashed var(--brass);padding-top:28px}
+.years b{display:block;font:600 28px/1.1 var(--serif);color:#DDB36F;margin-bottom:6px}
+
+/* Reviews */
+.top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:10px 40px}
+.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:36px}
+.cards li{background:var(--parchment);border-radius:8px;padding:26px 24px 28px;transition:transform .25s,background-color .25s}
+.cards li:hover{transform:translateY(-3px);background:#E9DBC5}
+.cards p{margin-top:12px}
+.note{margin-top:20px;color:var(--soft);font-size:16px}
+
+/* Visit */
+.visit{background:var(--parchment)}
+.visit .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:36px clamp(32px,5vw,72px)}
+.visit h2{grid-column:1/-1}
+.addr{font:600 24px/1.3 var(--serif);font-style:normal}
+.tel{display:inline-flex;align-items:center;min-height:52px;font:600 32px/1.1 var(--serif);color:var(--saddle);text-decoration-thickness:2px;text-decoration-color:var(--brass);margin-top:8px}
+table{width:100%;border-collapse:collapse;margin-top:18px}
+caption{text-align:left;font-weight:600;padding-bottom:8px;color:var(--saddle-deep)}
+th,td{padding:9px 10px;text-align:left;font-weight:400;border-top:1px solid #D3C0A5}
+td{text-align:right;font-variant-numeric:tabular-nums}
+.today th,.today td{font-weight:700;background:var(--linen)}
+.access{margin-top:20px;display:grid;gap:4px}
+.map{background:#E2D2B8;border-radius:8px;overflow:hidden;display:flex;flex-direction:column;min-height:420px}
+.map svg{flex:1;width:100%;min-height:0}
+.map text{font:600 18px var(--sans);fill:var(--espresso)}
+.map div{background:var(--linen);padding:18px 20px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 20px}
+.map div p{font-size:16px;color:var(--soft)}
+
+footer{background:var(--espresso);color:#E6D9C8;padding:44px var(--gutter)}
+footer .wrap{display:grid;grid-template-columns:1.2fr 1fr 1.3fr;gap:24px 48px}
+footer strong{display:block;font:600 24px/1.2 var(--serif);color:var(--linen);margin-bottom:6px}
+footer a{display:inline-flex;align-items:center;min-height:44px;font-weight:700;color:var(--linen)}
+
+@media(max-width:1040px){
+  .cards{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .svc{grid-template-columns:170px minmax(0,1fr)}
+  .svc ul{grid-column:1/-1}
+}
+@media(max-width:860px){
+  html{scroll-padding-top:120px}
+  header .wrap{flex-wrap:wrap;row-gap:0;padding-top:8px}
+  nav{order:3;width:100%;justify-content:space-between;margin-inline:-8px;width:calc(100% + 16px)}
+  nav a{padding-inline:8px}
+  .hero{grid-template-columns:minmax(0,1fr);min-height:0}
+  .hero .copy{padding:40px var(--gutter) 36px}
+  .hero figure{aspect-ratio:600/560;max-height:500px;width:100%}
+  .trust ul,.years{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .about .wrap,.visit .wrap{grid-template-columns:minmax(0,1fr)}
+  footer .wrap{grid-template-columns:minmax(0,1fr)}
+}
+@media(max-width:520px){
+  .brand{flex:1 1 0;font-size:18px;gap:7px}.brand svg{width:32px;height:32px}
+  header .btn{padding-inline:10px;font-size:16px}
+  .acts .btn{width:100%}
+  .tag{font-size:22px}
+  .trust strong{font-size:20px}
+  .svc{grid-template-columns:104px minmax(0,1fr);gap:18px;align-items:start}
+  .svc h3{font-size:23px}
+  .svc ul{column-gap:20px}
+  .cards{grid-template-columns:minmax(0,1fr)}
+  .map{min-height:380px}
+  .map .btn{width:100%}
+  .map text{font-size:21px}
+}
+@media(prefers-reduced-motion:no-preference){
+  html{scroll-behavior:smooth}
+  .part{animation:part 1.1s cubic-bezier(.2,.8,.2,1) .25s backwards}
+  .mid{--from:-31px}.out{--from:-62px}.heel{--from:-88px}
+  @keyframes part{from{transform:translateY(var(--from))}}
+  @supports(animation-timeline:view()){
+    .svc>svg,.shelf,.map{animation:rise linear both;animation-timeline:view();animation-range:entry 0% entry 90%}
+    @keyframes rise{from{transform:translateY(18px)}}
+  }
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"ShoeRepair","additionalType":"https://schema.org/LocalBusiness","name":"Vic's Shoe Repair","telephone":"+1-905-727-2341",
+"address":{"@type":"PostalAddress","streetAddress":"15243 Yonge St","addressLocality":"Aurora","addressRegion":"ON","postalCode":"L4G 1L8","addressCountry":"CA"},
+"openingHours":["Mo-Fr 10:00-17:00","Sa 10:00-16:00"]}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<!-- Shared drawings -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="skate" viewBox="0 0 160 130" overflow="visible">
+    <path d="M10 8 62 2C64 38 72 52 104 60c26 6 34 20 32 36H12C4 68 12 38 10 8Z" fill="#33241B"/>
+    <path d="M10 8 62 2l1 14-52 6Z" fill="#D99F5C"/>
+    <path d="M104 60c26 6 34 20 32 36h-34c-4-14-4-26 2-36Z" fill="#4A3427"/>
+    <path d="M12 96c-4-14-3-26-2-38 20 2 34 16 34 38Z" fill="#4A3427"/>
+    <path d="m50 26 16-3M52 38l17-4M57 50l17-7M68 60l14-10" stroke="#F6E9D2" stroke-width="4" stroke-linecap="round"/>
+    <path d="M16 96h44l-6 16H28ZM84 96h48l-10 16H92Z" fill="#F6E9D2"/>
+    <path d="M12 111h118c8 0 12-5 14-12l7 3c-2 12-9 19-20 19H18c-8 0-10-6-6-10Z" fill="#D8D3CB"/>
+    <path d="M12 116c1 3 3 5 6 5h113c6 0 11-2 14-6Z" fill="#A9A29A"/>
+  </symbol>
+</svg>
+
+<header>
+  <div class="wrap">
+    <a class="brand" href="#main">
+      <svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="20" fill="#8B4A24"/><circle cx="20" cy="20" r="16.5" fill="none" stroke="#E2BE83" stroke-width="1.3" stroke-dasharray="3 2.4"/><path d="M12 10h8.500c0 6 2 8 6 9.300 3 1 4.300 2.700 4 5.200H12c-1-5 .6-9 0-14.500Z" fill="#FAF6F0"/><path d="M11.500 26h19v2.600h-11V31h-8Z" fill="#FAF6F0"/></svg>
+      Vic’s Shoe Repair
+    </a>
+    <nav aria-label="Main"><a href="#services">Services</a><a href="#about">About</a><a href="#reviews">Reviews</a><a href="#visit">Visit</a></nav>
+    <a class="btn phone" href="tel:+19057272341" aria-label="Call (905) 727-2341">(905) 727-2341</a>
+  </div>
+</header>
+
+<main id="main">
+<section class="hero">
+  <div class="copy">
+    <h1>Worn out? Bring them to Vic’s.</h1>
+    <p>Shoe, boot, bag and skate repair at our shop on Yonge Street in Aurora.</p>
+    <div class="acts">
+      <a class="btn" href="tel:+19057272341">Call (905) 727-2341</a>
+      <a class="link" href="https://www.google.com/maps/dir/?api=1&amp;destination=15243+Yonge+St%2C+Aurora%2C+ON+L4G+1L8" target="_blank" rel="noopener">Get Directions</a>
+    </div>
+  </div>
+  <!-- PHOTO SLOT: replace this svg with <img src="your-photo.jpg" alt="..."> -->
+  <figure>
+    <svg viewBox="0 0 600 560" preserveAspectRatio="xMidYMax meet" role="img" aria-label="A leather boot above its new midsole, rubber sole and heel, with a skate hanging behind and a cobbler’s hammer on the bench">
+      <defs>
+        <radialGradient id="glow" cx=".45" cy=".4" r=".75"><stop offset="0" stop-color="#A9622F"/><stop offset="1" stop-color="#7A3F1D"/></radialGradient>
+        <linearGradient id="hide" x1="0" y1="0" x2=".5" y2="1"><stop offset="0" stop-color="#E9B673"/><stop offset="1" stop-color="#CB8B48"/></linearGradient>
+        <clipPath id="up"><path d="M140 78c-2 72 10 122-6 184-6 28-6 56 0 78h372c10-40-10-78-66-90-48-10-90-28-114-64-14-26-16-66-14-102-50 12-122 8-172-6Z"/></clipPath>
+      </defs>
+      <rect x="-600" y="-400" width="1800" height="1000" fill="url(#glow)"/>
+      <!-- skate on its hook -->
+      <path d="M476-400V38M476 38l-30 36M476 38l-16 34" stroke="#F6E9D2" stroke-width="3" fill="none"/>
+      <circle cx="476" cy="36" r="7" fill="#B88A44"/>
+      <use href="#skate" x="404" y="66" width="152" height="124"/>
+      <!-- bench -->
+      <rect x="-600" y="516" width="1800" height="200" fill="#241A14"/>
+      <rect x="-600" y="516" width="1800" height="7" fill="#4A3427"/>
+      <!-- guides -->
+      <path d="M152 344v124M486 344v90" stroke="#F6E9D2" stroke-width="2" stroke-dasharray="5 7" opacity=".75"/>
+      <!-- boot -->
+      <path d="M279 98c-4-34 14-54 50-48-8 36-10 78 0 128l-20 6Z" fill="#8F5A2A"/>
+      <path d="M140 84c-24-8-24-44 2-42 14 2 14 26 10 44" fill="none" stroke="#B97B3C" stroke-width="8"/>
+      <g clip-path="url(#up)">
+        <rect x="100" y="60" width="430" height="290" fill="url(#hide)"/>
+        <path d="M100 60h58c-6 90 14 150 0 210-6 34 60 52 160 50h220v40H100Z" fill="#B97B3C" opacity=".55"/>
+        <path d="M130 70v36c60 14 130 16 190 2V76c-60 16-130 12-190-6Z" fill="#6E3818"/>
+        <path d="M128 250c84 14 110 48 106 92H120Z" fill="#B97B3C"/>
+        <path d="M404 342c-8-42 6-78 38-94 60 10 80 50 68 94Z" fill="#C5843F"/>
+        <path d="M448 266c26 6 40 20 44 40" fill="none" stroke="#F3CD95" stroke-width="9" stroke-linecap="round" opacity=".8"/>
+        <path d="M312 100c-2 30 0 62 14 86 20 30 46 48 80 57l-20 28c-44-16-78-36-98-72-14-30-14-64-12-92Z" fill="#B97B3C"/>
+      </g>
+      <g fill="none" stroke="#F6E9D2" stroke-width="2.500" stroke-dasharray="6 5">
+        <path d="M136 260c70 14 92 44 90 76M397 336c-6-36 6-66 34-82M270 112c-2 32 0 62 12 90 20 36 52 58 96 74"/>
+      </g>
+      <g stroke="#F6E9D2" stroke-width="6" stroke-linecap="round"><path d="m292 124 24-4M292 150l27-6M299 176l28-10M314 200l25-18M336 222l21-22M362 239l17-22"/></g>
+      <g fill="#E2BE83" stroke="#6E3818" stroke-width="2"><circle cx="291" cy="124" r="5"/><circle cx="291" cy="150" r="5"/><circle cx="298" cy="177" r="5"/><circle cx="313" cy="201" r="5"/><circle cx="335" cy="223" r="5"/><circle cx="361" cy="240" r="5"/></g>
+      <!-- midsole -->
+      <g class="part mid"><path d="M126 372h384c14 0 18 18 4 20H130c-14 0-16-20-4-20Z" fill="#F0D3A2"/><path d="M122 384h402c-1 5-4 8-10 8H130c-5 0-8-3-8-8Z" fill="#CFA468"/><path d="M134 378h374" stroke="#8B4A24" stroke-width="2" stroke-dasharray="6 5"/></g>
+      <!-- rubber sole -->
+      <g class="part out"><path d="M124 424h390c16 0 18 14 10 26h-20l-5-8-8 8h-20l-5-8-8 8h-20l-5-8-8 8h-20l-5-8-8 8H124c-10-6-10-24 0-26Z" fill="#241A14"/><path d="M124 424h390c7 0 11 3 12 7H117c1-4 3-7 7-7Z" fill="#5A4030"/></g>
+      <!-- heel -->
+      <g class="part heel"><path d="M122 468h112l-6 34H128Z" fill="#CFA468"/><path d="M124 479h108M126 490h104" stroke="#8B4A24" stroke-width="2"/><path d="M127 500h102l-1 16H128Z" fill="#33241B"/></g>
+      <!-- hammer -->
+      <path d="M300 503c70-6 120-4 190 0v11H300c-8 0-8-10 0-11Z" fill="#D99F5C"/>
+      <path d="M300 510h190v4H300Z" fill="#B97B3C"/>
+      <path d="M484 476c14-4 26-2 32 4v28c4 4 6 6 6 8h-42c0-4 4-8 6-10Z" fill="#C9C2B8"/><path d="M504 477c6 0 10 1 12 3v28c4 4 6 6 6 8h-18Z" fill="#948C82"/>
+      <g class="tag"><text x="262" y="414">Leather midsole</text><text x="262" y="478">New rubber sole</text></g>
+    </svg>
+  </figure>
+</section>
+
+<section class="trust" aria-label="Why people come to Vic’s">
+  <ul class="wrap">
+    <li><strong>4.9/5 on Google</strong><span>124 reviews</span></li>
+    <li><strong>Long-time local</strong><span>Serving Aurora since before 2008</span></li>
+    <li><strong>Free street parking</strong><span>Plus a wheelchair-accessible lot</span></li>
+    <li><strong>Walk-in service</strong><span>No booking needed</span></li>
+  </ul>
+</section>
+
+<section class="band" id="services">
+  <div class="wrap">
+    <h2>What we fix</h2>
+
+    <article class="svc">
+      <svg viewBox="0 0 200 160" aria-hidden="true"><rect width="200" height="160" fill="#8B4A24"/><path d="M0 134h200v26H0Z" fill="#6E3818"/><path d="M22 127c20-9 44-19 70-43 20-22 40-44 68-50 12-2 20 6 20 18-2 20-8 36-11 82h-8c0-26-5-38-15-42-22 4-42 36-74 41H26c-8 0-10-4-4-6Z" fill="#E9B673"/><path d="M92 84c20-22 40-44 68-50-8 22-32 42-68 50Z" fill="#6E3818"/><path d="M20 129c18-3 46-3 62-9 24-8 40-30 64-32-24 6-42 40-74 45H26c-5 0-8-2-6-4Z" fill="#241A14"/><path d="M161 126h9v8h-9Z" fill="#241A14"/><path d="M40 118c14-6 28-14 40-23" stroke="#FBE3BC" stroke-width="4" stroke-linecap="round" fill="none"/></svg>
+      <div><h3>Shoe &amp; Boot Repair</h3><p>From dress shoes to work boots, we put worn pairs back on their feet.</p></div>
+      <ul><li>Leather and rubber resoling</li><li>Heel repair and rubber tips</li><li>Shoe and boot stretching</li><li>Dress shoe polishing</li><li>Winterizing and salt removal</li><li>Suede renewal</li><li>UGG boot restoration</li><li>Cowboy boots</li><li>Stilettos</li></ul>
+    </article>
+
+    <article class="svc">
+      <svg viewBox="0 0 200 160" aria-hidden="true"><rect width="200" height="160" fill="#C9A567"/><path d="M0 138h200v22H0Z" fill="#F6E9D2"/><path d="M20 148h70M110 153h60" stroke="#D9C39B" stroke-width="3" stroke-linecap="round"/><use href="#skate" x="24" y="20" width="152" height="124"/></svg>
+      <div><h3>Skates &amp; Sports Gear</h3><p>Get rink-ready, trade up a size or save the gear you already like.</p></div>
+      <ul><li>Skate sharpening</li><li>Skate heat-moulding</li><li>Skate exchange</li><li>New and used hockey and figure skates, bought and sold</li><li>Curling shoe grippers and custom builds</li><li>Ski boot liner fixes</li><li>Hockey and goalie gear buckle repair</li></ul>
+    </article>
+
+    <article class="svc">
+      <svg viewBox="0 0 200 160" aria-hidden="true"><rect width="200" height="160" fill="#E4D3B8"/><path d="M0 138h200v22H0Z" fill="#CDB68F"/><path d="M62 72C62 8 138 8 138 72" fill="none" stroke="#6E3818" stroke-width="8"/><path d="M46 66h108l12 66c1 6-2 10-8 10H42c-6 0-9-4-8-10Z" fill="#8B4A24"/><path d="M136 66h18l12 66c1 6-2 10-8 10h-14Z" fill="#6E3818"/><path d="M44 66h112l4 26c-34 22-86 22-120 0Z" fill="#A65E31"/><path d="M47 88c32 18 74 18 106 0" fill="none" stroke="#F6E9D2" stroke-width="2" stroke-dasharray="5 4"/><rect x="90" y="96" width="20" height="17" rx="3" fill="#D9AE62"/><path d="M100 101v7" stroke="#6E3818" stroke-width="3"/><circle cx="62" cy="68" r="6" fill="none" stroke="#B88A44" stroke-width="4"/><circle cx="138" cy="68" r="6" fill="none" stroke="#B88A44" stroke-width="4"/></svg>
+      <div><h3>Bags &amp; Leather Goods</h3><p>Broken straps and stuck zippers don’t have to end a good bag.</p></div>
+      <ul><li>Purse and handbag strap replacement</li><li>Zipper repair and replacement</li><li>Leather care</li><li>Cleaning products</li></ul>
+    </article>
+
+    <article class="svc">
+      <svg viewBox="0 0 200 160" aria-hidden="true"><rect width="200" height="160" fill="#33241B"/><path d="M120 0h40l-5 52h-30ZM125 108h30l5 52h-40Z" fill="#A65E31"/><circle cx="140" cy="80" r="35" fill="#D9AE62"/><circle cx="140" cy="80" r="27" fill="#FAF6F0"/><path d="M140 62v18l13 8" stroke="#241A14" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M174 76h7v8h-7Z" fill="#B88A44"/><path fill-rule="evenodd" d="M54 22a27 27 0 0 1 8 53v66l-8 8-8-8v-6h-10v-9h10v-7H34v-9h12V75a27 27 0 0 1 8-53Zm0 11a9 9 0 1 0 0 18 9 9 0 0 0 0-18Z" fill="#D9AE62"/><path d="M57 76h5v65l-5 5Z" fill="#A87B38"/></svg>
+      <div><h3>Quick Counter Services</h3><p>Small jobs to take care of while you’re in the shop.</p></div>
+      <ul><li>House key cutting</li><li>Watch battery replacement</li><li>Car keyless remote battery replacement</li></ul>
+    </article>
+  </div>
+</section>
+
+<section class="band about" id="about">
+  <div class="wrap">
+    <div>
+      <h2>Vic’s name, Reza’s&nbsp;hands</h2>
+      <p>Vic Paraninfo founded the shop and looked after Aurora’s shoes for years. When he retired in 2008, Reza Haghiri took over the bench and kept Vic’s name on the door.</p>
+      <p>Reza is known locally for honest advice, leather repairs that match and a fast turnaround.</p>
+    </div>
+    <!-- PHOTO SLOT: replace this svg with <img src="your-photo.jpg" alt="..."> -->
+    <figure class="shelf">
+      <svg viewBox="0 0 560 380" role="img" aria-label="Workshop shelves holding wooden shoe lasts, spools of thread, polish and a brush">
+        <defs><path id="last" d="M2 66C0 36 8 10 40 8h24c4 22 28 32 62 38 24 5 28 24 16 28H8c-4 0-6-4-6-8Z"/></defs>
+        <rect width="560" height="380" fill="#8B4A24"/>
+        <path d="M0 0h560v60L0 210Z" fill="#9E582C"/>
+        <g fill="#6E3818"><path d="M0 170h560v14H0ZM0 344h560v36H0Z"/></g>
+        <path d="M0 154h560v16H0ZM0 328h560v16H0Z" fill="#D99F5C"/>
+        <g><use href="#last" x="0" y="0" transform="translate(36 80)" fill="#E9C48C"/><use href="#last" transform="translate(204 80)" fill="#CFA468"/><use href="#last" transform="translate(372 80)" fill="#F0D3A2"/>
+        <path d="M44 146h134c4 0 6 3 4 8H42ZM212 146h134c4 0 6 3 4 8H210ZM380 146h134c4 0 6 3 4 8H378Z" fill="#6E3818" opacity=".45"/>
+        <g fill="#241A14"><circle cx="86" cy="100" r="5"/><circle cx="254" cy="100" r="5"/><circle cx="422" cy="100" r="5"/></g></g>
+        <!-- thread -->
+        <g><path d="M44 240h64v10H44ZM44 318h64v10H44Z" fill="#E9C48C"/><path d="M50 250h52v68H50Z" fill="#241A14"/><path d="M50 262h52M50 274h52M50 286h52M50 298h52M50 309h52" stroke="#5A4030" stroke-width="3"/><path d="M124 256h58v9h-58ZM124 319h58v9h-58Z" fill="#E9C48C"/><path d="M130 265h46v54h-46Z" fill="#F6E9D2"/><path d="M130 276h46M130 287h46M130 298h46M130 309h46" stroke="#CFB68E" stroke-width="3"/></g>
+        <!-- polish tins -->
+        <g><rect x="216" y="292" width="92" height="36" rx="5" fill="#B88A44"/><path d="M216 303h92" stroke="#7E5C28" stroke-width="3"/><rect x="224" y="258" width="76" height="34" rx="5" fill="#33241B"/><path d="M224 268h76" stroke="#6B5040" stroke-width="3"/></g>
+        <!-- brush -->
+        <path d="M344 290c0-24 30-32 86-32s88 8 88 32v8H344Z" fill="#E9B673"/><path d="M344 290h174v8H344Z" fill="#B97B3C"/><path d="M352 298h158l5 30H347Z" fill="#241A14"/><path d="m372 300-2 26M394 300l-1 26M416 300v26M438 300v26M460 300l1 26M482 300l2 26" stroke="#5A4030" stroke-width="3"/>
+      </svg>
+    </figure>
+    <ol class="years">
+      <li><b>Before 2008</b>Vic Paraninfo builds the shop and its name in Aurora.</li>
+      <li><b>2008</b>Vic retires and Reza Haghiri takes over.</li>
+      <li><b>2015</b>After a fire, Reza rebuilds the shop.</li>
+      <li><b>Today</b>Reza is still at it on Yonge Street.</li>
+    </ol>
+  </div>
+</section>
+
+<section class="band" id="reviews">
+  <div class="wrap">
+    <div class="top">
+      <h2>What customers mention</h2>
+      <a class="link" href="https://www.google.com/maps/search/?api=1&amp;query=Vic%27s+Shoe+Repair%2C+15243+Yonge+St%2C+Aurora%2C+ON+L4G+1L8" target="_blank" rel="noopener">Read the reviews on Google</a>
+    </div>
+    <!-- These are summaries, not quotes. Swap in exact Google review text and reviewer names when you have them. -->
+    <ul class="cards">
+      <li><h3>Dress shoes, ready early</h3><p>Polished and ready ahead of time.</p></li>
+      <li><h3>Winter boots, saved</h3><p>Resoled, with the salt cleaned off.</p></li>
+      <li><h3>Ski boot liners, repaired</h3><p>Ski boots kept in use with a liner repair.</p></li>
+      <li><h3>Honest advice</h3><p>Straight answers about what to repair.</p></li>
+    </ul>
+    <p class="note">Summarized from customer feedback, not word-for-word quotes.</p>
+  </div>
+</section>
+
+<section class="band visit" id="visit">
+  <div class="wrap">
+    <h2>Drop by the shop</h2>
+    <div>
+      <address class="addr">15243 Yonge St<br>Aurora, ON L4G 1L8</address>
+      <p>Just south of Yonge Street and Wellington Street.</p>
+      <a class="tel phone" href="tel:+19057272341" aria-label="Call (905) 727-2341">(905) 727-2341</a>
+      <table>
+        <caption id="status">Weekly hours</caption>
+        <tbody id="hours">
+          <tr><th scope="row">Monday</th><td>10:00 AM – 5:00 PM</td></tr>
+          <tr><th scope="row">Tuesday</th><td>10:00 AM – 5:00 PM</td></tr>
+          <tr><th scope="row">Wednesday</th><td>10:00 AM – 5:00 PM</td></tr>
+          <tr><th scope="row">Thursday</th><td>10:00 AM – 5:00 PM</td></tr>
+          <tr><th scope="row">Friday</th><td>10:00 AM – 5:00 PM</td></tr>
+          <tr><th scope="row">Saturday</th><td>10:00 AM – 4:00 PM</td></tr>
+          <tr><th scope="row">Sunday</th><td>Closed</td></tr>
+        </tbody>
+      </table>
+      <ul class="access">
+        <li><strong>Parking:</strong> free on the street</li>
+        <li><strong>Accessibility:</strong> wheelchair-accessible parking lot</li>
+        <li><strong>Booking:</strong> none needed, just walk in</li>
+      </ul>
+    </div>
+    <!-- MAP SLOT: replace the svg with a Google Maps embed on your live site -->
+    <div class="map">
+      <svg viewBox="0 0 560 420" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Simple sketch: the shop is on Yonge Street, just south of Wellington Street">
+        <rect x="-300" y="-300" width="1200" height="1100" fill="#E2D2B8"/>
+        <path d="M-300 126H900M280-300V800" stroke="#CDB68F" stroke-width="58"/>
+        <path d="M-300 126H900M280-300V800" stroke="#FAF6F0" stroke-width="48"/>
+        <path d="M-300 126H250M310 126H900M280-300V96M280 156V800" stroke="#B88A44" stroke-width="2" stroke-dasharray="10 9"/>
+        <text x="336" y="84">Wellington St</text>
+        <text x="236" y="392" text-anchor="end">Yonge St</text>
+        <ellipse cx="280" cy="290" rx="20" ry="6" fill="#241A14" opacity=".3"/>
+        <path d="M280 290c-10-26-36-40-36-68a36 36 0 0 1 72 0c0 28-26 42-36 68Z" fill="#8B4A24"/>
+        <path d="M267 204h13c0 9 3 12 9 14 5 1 7 4 6 8h-28c-1-8 1-14 0-22Zm-1 25h30v4h-17v4h-13Z" fill="#FAF6F0"/>
+        <text x="334" y="222" style="font-weight:700">Vic’s Shoe</text><text x="334" y="246" style="font-weight:700">Repair</text>
+      </svg>
+      <div><p>Sketch only, not to scale</p><a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=Vic%27s+Shoe+Repair%2C+15243+Yonge+St%2C+Aurora%2C+ON+L4G+1L8" target="_blank" rel="noopener">Open in Google Maps</a></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div><strong>Vic’s Shoe Repair</strong>15243 Yonge St, Aurora, ON L4G 1L8<br><a class="phone" href="tel:+19057272341">(905) 727-2341</a></div>
+    <p>Monday–Friday 10:00 AM – 5:00 PM<br>Saturday 10:00 AM – 4:00 PM<br>Sunday closed</p>
+    <p>Bring your item in for a quote. Walk-in quotes are given in person, after we’ve had a look at it.</p>
+  </div>
+</footer>
+
+<script>
+{
+  // Marks today's row and says whether the shop is open, using Aurora's local time.
+  const p = Object.fromEntries(new Intl.DateTimeFormat('en-CA', {timeZone:'America/Toronto', weekday:'long', hour:'2-digit', hourCycle:'h23'}).formatToParts(new Date()).map(x => [x.type, x.value]));
+  const row = [...document.querySelectorAll('#hours tr')].find(r => r.cells[0].textContent === p.weekday);
+  if (row) {
+    row.className = 'today';
+    const h = +p.hour, close = p.weekday === 'Sunday' ? 0 : p.weekday === 'Saturday' ? 16 : 17;
+    document.getElementById('status').textContent = 'Weekly hours: ' + (
+      !close ? 'closed today' : h < 10 ? 'opens today at 10:00 AM' : h < close ? `open now until ${close - 12}:00 PM` : 'closed for the day');
+  }
+}
+</script>
+</body>
+</html>
