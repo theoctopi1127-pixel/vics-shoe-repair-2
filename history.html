@@ -264,7 +264,7 @@ function popHeading(h) {
   const runs = letters.map(({s}, i) => s.animate([
     {opacity: 0, transform: 'translateY(.3em)'},
     {opacity: 1, transform: 'none'}
-  ], {duration: 900, delay: i * 22, easing: 'cubic-bezier(.22, 1, .36, 1)', fill: 'backwards'}).finished);
+  ], {duration: 1500, delay: i * 40, easing: 'cubic-bezier(.22, 1, .36, 1)', fill: 'backwards'}).finished);
   Promise.allSettled(runs).then(() => { h.textContent = text; h.removeAttribute('aria-label'); h.dataset.pop = 'done'; });
 }
 if (POP_HEADINGS && 'IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
