@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://vics-shoe-repair-2.vercel.app/sitemap.xml
